@@ -1,0 +1,2546 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="sticker">
+  <title>ماجراجویی ریاضی پایه ششم | طراحی سحر خانی</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Sticker style adapted to bright sky, purple, green & lemon) */
+      --background: #f4f9ff;
+      --surface-container-low: #ffffff;
+      --surface-container: #edf4ff;
+      --surface-container-high: #dfecff;
+
+      /* Ink */
+      --on-surface: #1e1b3a;
+      --on-surface-variant: #4a4770;
+
+      /* Rules */
+      --outline: #817dab;
+      --outline-variant: #d4e1f7;
+
+      /* Accents: Purple, Sky Blue, Green, Lemon Yellow */
+      --primary: #6d28d9;
+      --on-primary: #ffffff;
+      --primary-container: #ede9fe;
+      --on-primary-container: #2e1065;
+
+      --secondary: #0369a1;
+      --on-secondary: #ffffff;
+      --secondary-container: #e0f2fe;
+      --on-secondary-container: #0c4a6e;
+      --sky-fill: #38bdf8;
+
+      --tertiary: #15803d;
+      --on-tertiary: #ffffff;
+      --tertiary-container: #dcfce7;
+      --on-tertiary-container: #052e16;
+      --green-fill: #22c55e;
+
+      --lemon-fill: #fde047;
+      --lemon-border: #ca8a04;
+      --lemon-container: #fef9c3;
+      --on-lemon-container: #422006;
+
+      --error: #dc2626;
+      --on-error: #ffffff;
+      --error-container: #fee2e2;
+      --on-error-container: #7f1d1d;
+
+      /* Shared semantic & focus tokens */
+      --positive: #15803d;
+      --warning: #b45309;
+      --focus: #6d28d9;
+
+      /* Data series */
+      --data-1: #6d28d9;
+      --data-2: #0369a1;
+      --data-3: #15803d;
+      --data-4: #ca8a04;
+      --data-context: #cbd5e1;
+
+      /* Fonts */
+      --font-headline: 'Vazirmatn', sans-serif;
+      --font-body: 'Vazirmatn', sans-serif;
+      --font-label: 'Vazirmatn', sans-serif;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.85rem, 1.35rem + 1.6vw, 2.5rem);
+      --headline-size: clamp(1.25rem, 1.05rem + 0.65vw, 1.6rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.2rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.15vw, 1.02rem);
+      --label-size: 0.78rem;
+
+      /* Shape */
+      --rounded: 1.25rem;
+      --rounded-lg: 2rem;
+      --rounded-full: 9999px;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Tinted Sticker Shadows */
+      --shadow-purple: 0 6px 20px rgb(109 40 217 / 0.15);
+      --shadow-purple-deep: 0 12px 28px rgb(109 40 217 / 0.26);
+      --shadow-sky: 0 6px 20px rgb(14 165 233 / 0.18);
+      --shadow-sky-deep: 0 10px 24px rgb(14 165 233 / 0.28);
+      --shadow-green: 0 6px 20px rgb(34 197 94 / 0.18);
+      --shadow-green-deep: 0 10px 24px rgb(21 128 61 / 0.28);
+      --shadow-lemon: 0 6px 20px rgb(234 179 8 / 0.22);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+      --pop-scale: scale(1.03);
+      --lift: translateY(-4px);
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    header { position: static !important; }
+    button, input, select, textarea {
+      font-family: inherit;
+      letter-spacing: 0;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography helpers */
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      line-height: 1.25;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .display em {
+      font-style: normal;
+      color: var(--primary);
+    }
+    h2 {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      line-height: 1.35;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.4;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .label-text {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Top App Bar (Static per base reset) */
+    .top-bar {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-sky);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      animation: fadeSlideIn var(--dur-long) var(--ease-bounce) both;
+    }
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+    .brand-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      color: var(--on-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-purple);
+      flex-shrink: 0;
+    }
+    .brand-meta {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .brand-title {
+      font-weight: 800;
+      font-size: 1.08rem;
+      color: var(--on-surface);
+    }
+    .designer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--lemon-container);
+      color: var(--on-lemon-container);
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded-full);
+      font-size: 0.78rem;
+      font-weight: 700;
+      width: fit-content;
+    }
+
+    .hud-group {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .hud-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-weight: 700;
+      font-size: 0.88rem;
+      min-height: 44px;
+    }
+    .hud-student {
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+    }
+    .hud-score {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: var(--shadow-purple);
+    }
+
+    /* Stage Stepper */
+    .stage-nav {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-purple);
+      padding: var(--space-sm);
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .stage-step-btn {
+      border: 2px solid transparent;
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      border-radius: var(--rounded-full);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 48px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .stage-step-btn:hover:not(:disabled) {
+      transform: var(--pop-scale);
+      background: var(--surface-container-high);
+    }
+    .stage-step-btn:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+    .stage-step-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-purple);
+    }
+    .stage-step-btn.completed:not(.active) {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border-color: var(--green-fill);
+    }
+    .stage-step-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    /* Progress Bar (Lollipop style) */
+    .progress-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .progress-track {
+      width: 100%;
+      height: 14px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      padding: 2px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--green-fill);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-bounce);
+      min-width: 10px;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-purple);
+      padding: var(--space-lg);
+      animation: fadeSlideIn var(--dur-long) var(--ease-bounce) both;
+    }
+    .card-sky { box-shadow: var(--shadow-sky); }
+    .card-green { box-shadow: var(--shadow-green); }
+    .card-lemon { box-shadow: var(--shadow-lemon); }
+    .hero-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-purple);
+      padding: var(--space-xl);
+      animation: fadeSlideIn var(--dur-long) var(--ease-bounce) both;
+    }
+
+    /* Adaptive Grids */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Buttons (Pills everywhere!) */
+    .btn {
+      border: none;
+      border-radius: var(--rounded-full);
+      padding: var(--space-sm) var(--space-lg);
+      min-height: 44px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) { transform: var(--pop-scale); }
+    .btn:active:not(:disabled) { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-purple);
+    }
+    .btn-primary:hover:not(:disabled) { box-shadow: var(--shadow-purple-deep); }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-sky);
+    }
+    .btn-secondary:hover:not(:disabled) { box-shadow: var(--shadow-sky-deep); }
+
+    .btn-green {
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+      box-shadow: var(--shadow-green);
+    }
+    .btn-green:hover:not(:disabled) { box-shadow: var(--shadow-green-deep); }
+
+    .btn-lemon {
+      background: var(--lemon-fill);
+      color: var(--on-lemon-container);
+      box-shadow: var(--shadow-lemon);
+    }
+
+    .btn-soft {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .btn-soft:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+
+    .btn-quiet {
+      background: transparent;
+      color: var(--primary);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .btn-quiet:hover:not(:disabled) {
+      background: var(--primary-container);
+    }
+
+    /* Inputs */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--on-surface);
+    }
+    .input-row {
+      display: flex;
+      gap: var(--space-md);
+      align-items: end;
+      flex-wrap: wrap;
+    }
+    .pill-input {
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      padding: var(--space-sm) var(--space-lg);
+      min-height: 48px;
+      font-size: 1rem;
+      font-weight: 600;
+      width: 100%;
+      transition: border-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out);
+    }
+    .pill-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: var(--surface-container-low);
+      box-shadow: 0 0 0 4px var(--primary-container);
+    }
+    .pill-input.is-error {
+      border-color: var(--error);
+      background: var(--error-container);
+    }
+
+    .inline-msg {
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .inline-msg.error {
+      background: var(--error-container);
+      color: var(--on-error-container);
+    }
+    .inline-msg.success {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+
+    /* Segmented Sub-tab (Lesson vs Quiz inside each stage) */
+    .sub-tabs {
+      display: inline-flex;
+      background: var(--surface-container-high);
+      padding: 6px;
+      border-radius: var(--rounded-full);
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .sub-tab-btn {
+      border: none;
+      border-radius: var(--rounded-full);
+      padding: var(--space-sm) var(--space-lg);
+      min-height: 44px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      background: transparent;
+      color: var(--on-surface-variant);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out);
+    }
+    .sub-tab-btn.active {
+      background: var(--surface-container-low);
+      color: var(--primary);
+      box-shadow: var(--shadow-purple);
+    }
+
+    /* Tags & Badges */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: 4px var(--space-md);
+      border-radius: var(--rounded-full);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    .tag-purple { background: var(--primary-container); color: var(--on-primary-container); }
+    .tag-sky { background: var(--secondary-container); color: var(--on-secondary-container); }
+    .tag-green { background: var(--tertiary-container); color: var(--on-tertiary-container); }
+    .tag-lemon { background: var(--lemon-container); color: var(--on-lemon-container); }
+
+    /* Interactive Lesson Wells */
+    .lesson-callout {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .tip-list {
+      margin: 0;
+      padding-right: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    /* Clock Interactive Lab */
+    .clock-lab {
+      display: grid;
+      grid-template-columns: minmax(220px, 280px) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: center;
+    }
+    .clock-svg-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-md);
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+    }
+    .digital-readout {
+      background: var(--on-surface);
+      color: var(--lemon-fill);
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      font-weight: 900;
+      font-size: 1.5rem;
+      letter-spacing: 0.04em;
+      box-shadow: var(--shadow-purple);
+    }
+    .control-cluster {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Making Tens Visual Blocks */
+    .blocks-stage {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .block-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .ten-rod {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      box-shadow: var(--shadow-green);
+      min-height: 36px;
+    }
+    .one-cube {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: var(--rounded-full);
+      background: var(--lemon-fill);
+      color: var(--on-lemon-container);
+      font-weight: 800;
+      font-size: 0.85rem;
+      box-shadow: var(--shadow-lemon);
+    }
+    .one-cube.partner {
+      background: var(--sky-fill);
+      color: var(--on-secondary-container);
+      box-shadow: var(--shadow-sky);
+    }
+    .one-cube.removed {
+      background: var(--error-container);
+      color: var(--on-error-container);
+      text-decoration: line-through;
+    }
+
+    /* Problem Deconstructor */
+    .deconstruct-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .deconstruct-box {
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .deconstruct-box.data { background: var(--secondary-container); color: var(--on-secondary-container); }
+    .deconstruct-box.goal { background: var(--primary-container); color: var(--on-primary-container); }
+    .deconstruct-box.plan { background: var(--tertiary-container); color: var(--on-tertiary-container); }
+
+    /* Quiz Cards */
+    .quiz-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .question-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-sky);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      transition: box-shadow var(--dur-short) var(--ease-out);
+    }
+    .question-card.answered-correct {
+      box-shadow: var(--shadow-green);
+    }
+    .question-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .option-btn {
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border-radius: var(--rounded-full);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 48px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: var(--space-sm);
+      text-align: right;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out);
+    }
+    .option-btn:hover:not(:disabled) {
+      transform: var(--pop-scale);
+      background: var(--surface-container-high);
+      border-color: var(--primary);
+    }
+    .option-btn.selected-correct {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border-color: var(--tertiary);
+    }
+    .option-btn.selected-wrong {
+      background: var(--error-container);
+      color: var(--on-error-container);
+      border-color: var(--error);
+    }
+    .option-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .hint-box {
+      background: var(--lemon-container);
+      color: var(--on-lemon-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      font-weight: 600;
+      animation: fadeSlideIn var(--dur-short) var(--ease-bounce) both;
+    }
+    .feedback-banner {
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      font-weight: 700;
+      animation: fadeSlideIn var(--dur-short) var(--ease-bounce) both;
+    }
+    .feedback-banner.correct {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .feedback-banner.wrong {
+      background: var(--error-container);
+      color: var(--on-error-container);
+    }
+
+    /* Report Card */
+    .report-hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-lg);
+      align-items: center;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--shadow-purple);
+    }
+    .medal-badge {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-xs);
+      text-align: center;
+      box-shadow: var(--shadow-lemon);
+      min-width: 190px;
+    }
+    .summary-table-wrap {
+      overflow-x: auto;
+    }
+    .summary-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+    .summary-table th {
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      text-align: right;
+      padding: var(--space-sm) var(--space-md);
+      font-weight: 700;
+    }
+    .summary-table th:first-child { border-radius: 0 var(--rounded) var(--rounded) 0; }
+    .summary-table th:last-child { border-radius: var(--rounded) 0 0 var(--rounded); }
+    .summary-table td {
+      padding: var(--space-sm) var(--space-md);
+      font-weight: 600;
+    }
+    .summary-table tbody tr:nth-child(even) {
+      background: var(--surface-container);
+    }
+
+    /* Container queries for component cards */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 480px) {
+      .clock-lab { grid-template-columns: 1fr; }
+    }
+
+    /* Animations */
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hidden { display: none !important; }
+
+    /* Mobile breakpoint */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-md);
+      }
+      .stage-nav {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .two-col-grid {
+        grid-template-columns: 1fr;
+      }
+      .clock-lab {
+        grid-template-columns: 1fr;
+      }
+      .report-hero {
+        grid-template-columns: 1fr;
+      }
+      .hero-panel {
+        padding: var(--space-lg);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- Top Header Bar -->
+    <header class="top-bar" aria-label="نوار وضعیت آموزش ریاضی">
+      <div class="brand-group">
+        <div class="brand-badge" aria-hidden="true">
+          <i data-lucide="sparkles"></i>
+        </div>
+        <div class="brand-meta">
+          <span class="brand-title">ماجراجویی ریاضی پایه ششم</span>
+          <span class="designer-pill">
+            <i data-lucide="pen-tool" width="14" height="14" aria-hidden="true"></i>
+            طراح: سحر خانی
+          </span>
+        </div>
+      </div>
+
+      <div class="hud-group">
+        <div id="hud-student-pill" class="hud-pill hud-student hidden">
+          <i data-lucide="user-round" width="18" height="18" aria-hidden="true"></i>
+          <span id="hud-student-name">دانش‌آموز</span>
+        </div>
+        <div class="hud-pill hud-score" aria-live="polite">
+          <i data-lucide="trophy" width="18" height="18" aria-hidden="true"></i>
+          <span>امتیاز کل:</span>
+          <span id="hud-total-score" class="tabular">۰</span>
+          <span>از ۱۲۰</span>
+        </div>
+        <button id="btn-reset-app" type="button" class="btn btn-soft hidden" onclick="handleResetApp(this)">
+          <i data-lucide="rotate-ccw" width="16" height="16" aria-hidden="true"></i>
+          <span>شروع مجدد</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Overall Progress & Stage Stepper (shown after login) -->
+    <section id="nav-shell" class="hidden" aria-label="مسیر مراحل یادگیری">
+      <div class="progress-wrap" style="margin-bottom: var(--space-md);">
+        <div class="progress-header">
+          <span class="label-text">پیشرفت کلی در مراحل آزمون</span>
+          <span id="progress-label" class="label-text tabular">۰ از ۱۲ سوال پاسخ داده شده</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0" id="global-progressbar">
+          <div id="global-progress-fill" class="progress-fill" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <nav class="stage-nav" aria-label="انتخاب مرحله">
+        <button type="button" id="nav-stage-1" class="stage-step-btn" onclick="goToStage(1)">
+          <i data-lucide="clock-3" width="18" height="18" aria-hidden="true"></i>
+          <span>۱. ساعت و زمان</span>
+        </button>
+        <button type="button" id="nav-stage-2" class="stage-step-btn" onclick="goToStage(2)">
+          <i data-lucide="calculator" width="18" height="18" aria-hidden="true"></i>
+          <span>۲. جمع و تفریق دهتایی</span>
+        </button>
+        <button type="button" id="nav-stage-3" class="stage-step-btn" onclick="goToStage(3)">
+          <i data-lucide="lightbulb" width="18" height="18" aria-hidden="true"></i>
+          <span>۳. حل مسئله و الگو</span>
+        </button>
+        <button type="button" id="nav-stage-4" class="stage-step-btn" onclick="goToStage(4)">
+          <i data-lucide="award" width="18" height="18" aria-hidden="true"></i>
+          <span>۴. کارنامه جامع</span>
+        </button>
+      </nav>
+    </section>
+
+    <!-- VIEW 0: LOGIN / WELCOME SCREEN -->
+    <main id="view-login">
+      <section class="hero-panel two-col-grid">
+        <div style="display: flex; flex-direction: column; gap: var(--space-lg);">
+          <div style="display: flex; gap: var(--space-sm); flex-wrap: wrap;">
+            <span class="tag tag-purple">پایه ششم ابتدایی</span>
+            <span class="tag tag-sky">آموزش گام‌به‌گام + آزمون</span>
+            <span class="tag tag-green">همراه با راهنمایی هوشمند</span>
+          </div>
+
+          <h1 class="display">سفر هیجان‌انگیز در دنیای <em>ریاضی</em></h1>
+
+          <p style="margin: 0; color: var(--on-surface-variant); max-width: 58ch;">
+            سلام قهرمان! در این برنامه آموزشی تعاملی، ابتدا هر مبحث را با ابزارهای تصویری و گام‌به‌گام یاد می‌گیری، سپس مهارتت را در آزمون مرحله‌ای می‌سنجی و در پایان کارنامه و مدال افتخار خودت را دریافت می‌کنی.
+          </p>
+
+          <form onsubmit="handleStartAdventure(event)" style="display: flex; flex-direction: column; gap: var(--space-md);">
+            <div class="input-row">
+              <div class="field-group" style="flex: 1 1 260px;">
+                <label for="student-name-input" class="field-label">نام و نام خانوادگی دانش‌آموز</label>
+                <input
+                  id="student-name-input"
+                  type="text"
+                  class="pill-input"
+                  placeholder="مثلاً: آوا رضایی"
+                  autocomplete="name"
+                >
+              </div>
+              <button type="submit" class="btn btn-primary" style="min-height: 48px; padding: var(--space-sm) var(--space-xl);">
+                <span>شروع ماجراجویی ریاضی</span>
+                <i data-lucide="arrow-left" width="18" height="18" aria-hidden="true"></i>
+              </button>
+            </div>
+            <div id="login-error-msg" class="inline-msg error hidden" role="alert">
+              <i data-lucide="alert-circle" width="16" height="16" aria-hidden="true"></i>
+              <span>لطفاً نام و نام خانوادگی خود را بنویس تا کارنامه‌ات به نام خودت ثبت شود.</span>
+            </div>
+          </form>
+
+          <div class="lesson-callout">
+            <strong style="color: var(--primary);">قوانین امتیازدهی و راهنمایی:</strong>
+            <ul class="tip-list" style="color: var(--on-surface-variant); font-size: 0.92rem;">
+              <li>هر مرحله شامل «درسنامه تعاملی» و سپس «۴ سوال آزمون» است (جمعاً ۱۲ سوال = ۱۲۰ امتیاز).</li>
+              <li>پاسخ درست در تلاش اول <strong>۱۰ امتیاز</strong> و در تلاش دوم <strong>۵ امتیاز</strong> دارد.</li>
+              <li>استفاده از دکمه <strong>«راهنمایی»</strong> هیچ امتیازی کم نمی‌کند؛ هر جا شک داشتی از آن کمک بگیر!</li>
+            </ul>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+          <div class="card card-sky">
+            <span class="tag tag-sky" style="margin-bottom: var(--space-sm);">مرحله ۱</span>
+            <h3>خواندن ساعت و زمان</h3>
+            <p style="margin: var(--space-xs) 0 0; color: var(--on-surface-variant); font-size: 0.92rem;">
+              کار با ساعت عقربه‌ای و دیجیتال ۲۴ ساعته، مفهوم ربع و نیم، و محاسبه مدت زمان فعالیت‌ها.
+            </p>
+          </div>
+          <div class="card card-green">
+            <span class="tag tag-green" style="margin-bottom: var(--space-sm);">مرحله ۲</span>
+            <h3>جمع و تفریق ذهنی و رسیدن به دهتایی</h3>
+            <p style="margin: var(--space-xs) 0 0; color: var(--on-surface-variant); font-size: 0.92rem;">
+              ساختن بسته‌های ده‌تایی طلایی و شکستن اعداد برای محاسبه سریع ذهنی مانند <bdi dir="ltr">42 + 8</bdi> و <bdi dir="ltr">17 - 9</bdi>.
+            </p>
+          </div>
+          <div class="card card-lemon">
+            <span class="tag tag-lemon" style="margin-bottom: var(--space-sm);">مرحله ۳</span>
+            <h3>حل مسئله، خرید و الگویابی ریاضی</h3>
+            <p style="margin: var(--space-xs) 0 0; color: var(--on-surface-variant); font-size: 0.92rem;">
+              جدا کردن «داده‌ها» و «خواسته‌ی مسئله»، مسائل خرید و حل معماهای عددی و الگوها.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- STAGE 1: CLOCK & TIME -->
+    <section id="view-stage-1" class="hidden" aria-label="مرحله اول: خواندن ساعت و زمان">
+      <div class="card" style="display: flex; flex-direction: column; gap: var(--space-lg);">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-md);">
+          <div>
+            <span class="tag tag-sky" style="margin-bottom: var(--space-xs);">مرحله اول</span>
+            <h2>خواندن ساعت و محاسبه زمان</h2>
+          </div>
+          <div class="sub-tabs" role="tablist" aria-label="بخش‌های مرحله اول">
+            <button type="button" id="tab-s1-lesson" class="sub-tab-btn active" onclick="switchStageTab(1, 'lesson')">
+              <i data-lucide="book-open" width="16" height="16" aria-hidden="true"></i>
+              <span>درسنامه تعاملی</span>
+            </button>
+            <button type="button" id="tab-s1-quiz" class="sub-tab-btn" onclick="switchStageTab(1, 'quiz')">
+              <i data-lucide="check-square" width="16" height="16" aria-hidden="true"></i>
+              <span>آزمون مرحله ۱ (<span id="s1-done-count" class="tabular">۰</span>/۴)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Stage 1 Lesson -->
+        <div id="panel-s1-lesson" style="display: flex; flex-direction: column; gap: var(--space-lg);">
+          <div class="card-wrapper">
+            <div class="clock-lab">
+              <div class="clock-svg-box">
+                <svg id="interactive-clock-svg" viewBox="0 0 220 220" width="210" height="210" role="img" aria-label="ساعت عقربه‌ای تعاملی">
+                  <circle cx="110" cy="110" r="102" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="6"></circle>
+                  <circle cx="110" cy="110" r="92" fill="none" stroke="var(--outline-variant)" stroke-width="1.5" stroke-dasharray="3 4"></circle>
+                  <g id="clock-ticks-layer"></g>
+                  <g id="clock-numbers-layer"></g>
+                  <line id="clock-hour-hand" x1="110" y1="110" x2="110" y2="62" stroke="var(--on-surface)" stroke-width="7" stroke-linecap="round"></line>
+                  <line id="clock-minute-hand" x1="110" y1="110" x2="110" y2="32" stroke="var(--secondary)" stroke-width="4.5" stroke-linecap="round"></line>
+                  <circle cx="110" cy="110" r="7" fill="var(--primary)"></circle>
+                </svg>
+                <div class="digital-readout tabular">
+                  <bdi dir="ltr" id="clock-digital-24">15:15</bdi>
+                </div>
+                <div id="clock-persian-readout" style="font-weight: 800; color: var(--primary); text-align: center;">
+                  ۳ و ۱۵ دقیقه بعدازظهر (یک ربع از ۳ گذشته)
+                </div>
+              </div>
+
+              <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+                <h3>آزمایشگاه ساعت عقربه‌ای و ۲۴ ساعته</h3>
+                <p style="margin: 0; color: var(--on-surface-variant);">
+                  با دکمه‌های زیر عقربه‌ها را حرکت بده و ببین ساعت عقربه‌ای، ساعت ۲۴ ساعته و خواندن فارسی چگونه با هم تغییر می‌کنند:
+                </p>
+
+                <div class="control-cluster">
+                  <button type="button" class="btn btn-primary" onclick="adjustClock(1, 0)">+۱ ساعت</button>
+                  <button type="button" class="btn btn-soft" onclick="adjustClock(-1, 0)">-۱ ساعت</button>
+                  <button type="button" class="btn btn-secondary" onclick="adjustClock(0, 5)">+۵ دقیقه</button>
+                  <button type="button" class="btn btn-soft" onclick="adjustClock(0, -5)">-۵ دقیقه</button>
+                  <button type="button" class="btn btn-lemon" onclick="adjustClock(0, 1)">+۱ دقیقه</button>
+                </div>
+
+                <div class="control-cluster">
+                  <button type="button" class="btn btn-soft" onclick="setClockTime(9, 30)">نیم (۹:۳۰ صبح)</button>
+                  <button type="button" class="btn btn-soft" onclick="setClockTime(15, 15)">یک ربع گذشته (۱۵:۱۵)</button>
+                  <button type="button" class="btn btn-soft" onclick="setClockTime(19, 45)">یک ربع به ۸ شب (۱۹:۴۵)</button>
+                </div>
+
+                <div id="clock-explanation-box" class="lesson-callout">
+                  <strong>تحلیل عقربه‌ها:</strong>
+                  <span id="clock-explanation-text">عقربه کوچک (ساعت‌شمار) بین ۳ و ۴ است و عقربه بزرگ (دقیقه‌شمار) روی عدد ۳ قرار دارد (<bdi dir="ltr">3 × 5 = 15</bdi> دقیقه).</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-grid">
+            <div class="lesson-callout">
+              <span class="tag tag-purple" style="width: fit-content;">نکته ۱: جدول ضرب ۵ برای دقیقه‌ها</span>
+              <p style="margin: 0;">
+                فاصله بین هر دو عدد روی ساعت <strong>۵ دقیقه</strong> است. بنابراین اگر دقیقه‌شمار روی عدد ۶ باشد یعنی ۳۰ دقیقه (نیم)، روی ۳ یعنی ۱۵ دقیقه (یک ربع گذشته)، و روی ۹ یعنی ۴۵ دقیقه (یک ربع مانده به ساعت بعدی).
+              </p>
+            </div>
+            <div class="lesson-callout">
+              <span class="tag tag-green" style="width: fit-content;">نکته ۲: ساعت ۲۴ ساعته و فاصله زمانی</span>
+              <p style="margin: 0;">
+                برای ساعت‌های بعدازظهر، عدد <strong>۱۲</strong> را به ساعت اضافه می‌کنیم (مثلاً ۴ بعدازظهر = <bdi dir="ltr">4 + 12 = 16:00</bdi>). برای پیدا کردن مدت زمان یک کار، زمان شروع را از زمان پایان کم می‌کنیم!
+              </p>
+            </div>
+          </div>
+
+          <div style="display: flex; justify-content: flex-end;">
+            <button type="button" class="btn btn-primary" onclick="switchStageTab(1, 'quiz')">
+              <span>آماده‌ام! رفتن به آزمون مرحله ۱</span>
+              <i data-lucide="arrow-left" width="18" height="18" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Stage 1 Quiz -->
+        <div id="panel-s1-quiz" class="hidden quiz-stack"></div>
+      </div>
+    </section>
+
+    <!-- STAGE 2: MENTAL ADDITION & SUBTRACTION (MAKING TENS) -->
+    <section id="view-stage-2" class="hidden" aria-label="مرحله دوم: تکنیک‌های جمع و تفریق ذهنی">
+      <div class="card" style="display: flex; flex-direction: column; gap: var(--space-lg);">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-md);">
+          <div>
+            <span class="tag tag-green" style="margin-bottom: var(--space-xs);">مرحله دوم</span>
+            <h2>تکنیک‌های جمع و تفریق ذهنی و رسیدن به دهتایی</h2>
+          </div>
+          <div class="sub-tabs" role="tablist" aria-label="بخش‌های مرحله دوم">
+            <button type="button" id="tab-s2-lesson" class="sub-tab-btn active" onclick="switchStageTab(2, 'lesson')">
+              <i data-lucide="book-open" width="16" height="16" aria-hidden="true"></i>
+              <span>درسنامه گام‌به‌گام</span>
+            </button>
+            <button type="button" id="tab-s2-quiz" class="sub-tab-btn" onclick="switchStageTab(2, 'quiz')">
+              <i data-lucide="check-square" width="16" height="16" aria-hidden="true"></i>
+              <span>آزمون مرحله ۲ (<span id="s2-done-count" class="tabular">۰</span>/۴)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Stage 2 Lesson -->
+        <div id="panel-s2-lesson" style="display: flex; flex-direction: column; gap: var(--space-lg);">
+          <div class="lesson-callout">
+            <h3 style="color: var(--tertiary);">شبیه‌ساز گام‌به‌گام «رسیدن به دهتایی» (برگرفته از تمرین‌های کتاب)</h3>
+            <p style="margin: 0; color: var(--on-surface-variant);">
+              یکی از عبارت‌های زیر را انتخاب کن و مراحل ساختن بسته ده‌تایی یا باز کردن ده‌تایی را گام‌به‌گام ببین:
+            </p>
+            <div class="control-cluster" id="tens-preset-buttons">
+              <button type="button" class="btn btn-primary" onclick="selectTensPreset(0)"><bdi dir="ltr">24 + 6</bdi></button>
+              <button type="button" class="btn btn-soft" onclick="selectTensPreset(1)"><bdi dir="ltr">42 + 8</bdi></button>
+              <button type="button" class="btn btn-soft" onclick="selectTensPreset(2)"><bdi dir="ltr">17 - 9</bdi></button>
+              <button type="button" class="btn btn-soft" onclick="selectTensPreset(3)"><bdi dir="ltr">40 - 7</bdi></button>
+              <button type="button" class="btn btn-soft" onclick="selectTensPreset(4)"><bdi dir="ltr">47 + 8</bdi></button>
+            </div>
+          </div>
+
+          <div class="blocks-stage">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-md);">
+              <div style="font-size: 1.5rem; font-weight: 900; color: var(--primary);">
+                <bdi dir="ltr" id="tens-eq-display">24 + 6 = ?</bdi>
+              </div>
+              <div class="control-cluster">
+                <button type="button" class="btn btn-soft" onclick="stepTensLesson(-1)">مرحله قبل</button>
+                <span id="tens-step-badge" class="tag tag-purple tabular">گام ۱ از ۳</span>
+                <button type="button" class="btn btn-green" onclick="stepTensLesson(1)">گام بعدی</button>
+              </div>
+            </div>
+
+            <div id="tens-visual-blocks" class="block-row" aria-live="polite"></div>
+
+            <div id="tens-step-explanation" style="background: var(--surface-container-low); border-radius: var(--rounded); padding: var(--space-md); font-weight: 700;"></div>
+          </div>
+
+          <div class="card-grid">
+            <div class="lesson-callout">
+              <span class="tag tag-lemon" style="width: fit-content;">زوج‌های طلایی سازنده ۱۰</span>
+              <p style="margin: 0;">
+                این ۵ زوج را همیشه در ذهن داشته باش:
+                <bdi dir="ltr"><strong>1+9</strong></bdi> ·
+                <bdi dir="ltr"><strong>2+8</strong></bdi> ·
+                <bdi dir="ltr"><strong>3+7</strong></bdi> ·
+                <bdi dir="ltr"><strong>4+6</strong></bdi> ·
+                <bdi dir="ltr"><strong>5+5</strong></bdi>.
+                هر وقت در جمع این دو یکان کنار هم آمدند، یک بسته ده‌تایی کامل می‌سازند!
+              </p>
+            </div>
+            <div class="lesson-callout">
+              <span class="tag tag-sky" style="width: fit-content;">ترفند تفریق سریع</span>
+              <p style="margin: 0;">
+                در تفریق‌هایی مثل <bdi dir="ltr">17 - 9</bdi>، عدد ۹ را به <bdi dir="ltr">7 + 2</bdi> بشکن: اول ۷ تا کم کن تا به ۱۰ برسی (<bdi dir="ltr">17 - 7 = 10</bdi>)، بعد ۲ تای دیگر کم کن (<bdi dir="ltr">10 - 2 = 8</bdi>).
+              </p>
+            </div>
+          </div>
+
+          <div style="display: flex; justify-content: flex-end;">
+            <button type="button" class="btn btn-green" onclick="switchStageTab(2, 'quiz')">
+              <span>آماده‌ام! رفتن به آزمون مرحله ۲</span>
+              <i data-lucide="arrow-left" width="18" height="18" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Stage 2 Quiz -->
+        <div id="panel-s2-quiz" class="hidden quiz-stack"></div>
+      </div>
+    </section>
+
+    <!-- STAGE 3: PROBLEM SOLVING, SHOPPING & PATTERNS -->
+    <section id="view-stage-3" class="hidden" aria-label="مرحله سوم: حل مسئله، خرید و الگویابی">
+      <div class="card" style="display: flex; flex-direction: column; gap: var(--space-lg);">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-md);">
+          <div>
+            <span class="tag tag-lemon" style="margin-bottom: var(--space-xs);">مرحله سوم</span>
+            <h2>راهبرد حل مسئله، خرید و الگویابی ریاضی</h2>
+          </div>
+          <div class="sub-tabs" role="tablist" aria-label="بخش‌های مرحله سوم">
+            <button type="button" id="tab-s3-lesson" class="sub-tab-btn active" onclick="switchStageTab(3, 'lesson')">
+              <i data-lucide="book-open" width="16" height="16" aria-hidden="true"></i>
+              <span>درسنامه راهبرد حل مسئله</span>
+            </button>
+            <button type="button" id="tab-s3-quiz" class="sub-tab-btn" onclick="switchStageTab(3, 'quiz')">
+              <i data-lucide="check-square" width="16" height="16" aria-hidden="true"></i>
+              <span>آزمون مرحله ۳ (<span id="s3-done-count" class="tabular">۰</span>/۴)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Stage 3 Lesson -->
+        <div id="panel-s3-lesson" style="display: flex; flex-direction: column; gap: var(--space-lg);">
+          <div class="lesson-callout">
+            <h3 style="color: var(--primary);">کارگاه تفکیک «داده‌های مسئله» و «خواسته‌ی مسئله»</h3>
+            <p style="margin: 0; color: var(--on-surface-variant);">
+              قبل از محاسبه در هر مسئله، باید مشخص کنی مسئله چه چیزهایی را به ما داده (<strong>داده‌ها</strong>) و چه چیزی را از ما می‌خواهد (<strong>خواسته</strong>). یکی از مسائل کتاب را انتخاب کن و تحلیل آن را ببین:
+            </p>
+            <div class="control-cluster" id="problem-preset-buttons">
+              <button type="button" class="btn btn-primary" onclick="selectProblemDemo(0)">مسئله ۱: بازی محمد و مریم</button>
+              <button type="button" class="btn btn-soft" onclick="selectProblemDemo(1)">مسئله ۲: خرگوش‌های در حال بازی</button>
+              <button type="button" class="btn btn-soft" onclick="selectProblemDemo(2)">مسئله ۳: معمای عددی و خرید</button>
+            </div>
+
+            <div id="problem-demo-text" style="background: var(--surface-container-low); padding: var(--space-md); border-radius: var(--rounded); font-weight: 700;"></div>
+
+            <div class="deconstruct-grid">
+              <div class="deconstruct-box data">
+                <strong>۱. داده‌های مسئله:</strong>
+                <span id="problem-demo-data"></span>
+              </div>
+              <div class="deconstruct-box goal">
+                <strong>۲. خواسته‌ی مسئله:</strong>
+                <span id="problem-demo-goal"></span>
+              </div>
+              <div class="deconstruct-box plan">
+                <strong>۳. راهبرد و پاسخ:</strong>
+                <span id="problem-demo-plan"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="lesson-callout">
+            <h3 style="color: var(--secondary);">آزمایشگاه الگویابی ریاضی</h3>
+            <p style="margin: 0; color: var(--on-surface-variant);">
+              برای کشف قانون یک الگو، فاصله بین عددهای پشت‌سرهم را بررسی کن. یک قانون را امتحان کن:
+            </p>
+            <div class="control-cluster" id="pattern-preset-buttons">
+              <button type="button" class="btn btn-secondary" onclick="selectPatternDemo(0)">الگوی جمعی (+۵)</button>
+              <button type="button" class="btn btn-soft" onclick="selectPatternDemo(1)">الگوی تفریقی (-۳)</button>
+              <button type="button" class="btn btn-soft" onclick="selectPatternDemo(2)">الگوی جدول عددسازی</button>
+            </div>
+            <div id="pattern-tiles-row" class="block-row" style="margin-top: var(--space-xs);"></div>
+            <div id="pattern-rule-text" style="font-weight: 700; color: var(--on-surface);"></div>
+          </div>
+
+          <div style="display: flex; justify-content: flex-end;">
+            <button type="button" class="btn btn-primary" onclick="switchStageTab(3, 'quiz')">
+              <span>آماده‌ام! رفتن به آزمون مرحله ۳</span>
+              <i data-lucide="arrow-left" width="18" height="18" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Stage 3 Quiz -->
+        <div id="panel-s3-quiz" class="hidden quiz-stack"></div>
+      </div>
+    </section>
+
+    <!-- STAGE 4: COMPREHENSIVE FINAL REPORT CARD -->
+    <section id="view-stage-4" class="hidden" aria-label="کارنامه جامع نهایی">
+      <div class="card" style="display: flex; flex-direction: column; gap: var(--space-lg);">
+        <div class="report-hero">
+          <div style="display: flex; flex-direction: column; gap: var(--space-sm);">
+            <div style="display: flex; gap: var(--space-sm); flex-wrap: wrap;">
+              <span class="tag tag-lemon">کارنامه جامع پایان دوره</span>
+              <span class="tag tag-sky">طراح: سحر خانی</span>
+            </div>
+            <h2 id="report-student-heading" style="font-size: var(--display-size); color: var(--on-primary-container);">
+              کارنامه عملکرد دانش‌آموز
+            </h2>
+            <p id="report-encouragement" style="margin: 0; font-weight: 700; font-size: 1.05rem;"></p>
+            <div class="label-text" id="report-date-label">تاریخ صدور: ۲۶ آذر ۱۴۰۵</div>
+          </div>
+
+          <div class="medal-badge">
+            <div id="report-medal-icon" style="color: var(--primary);" aria-hidden="true">
+              <i data-lucide="medal" width="44" height="44"></i>
+            </div>
+            <strong id="report-medal-title" style="font-size: 1.08rem;">نشان افتخار</strong>
+            <div id="report-percent-big" class="tabular" style="font-size: 2rem; font-weight: 900; color: var(--primary);">۰٪</div>
+            <span id="report-score-sub" class="label-text tabular">۰ از ۱۲۰ امتیاز</span>
+          </div>
+        </div>
+
+        <!-- Stage-by-stage breakdown cards -->
+        <div class="card-grid">
+          <div class="card card-sky">
+            <span class="label-text">مرحله ۱: ساعت و زمان</span>
+            <div style="display: flex; justify-content: space-between; align-items: baseline; margin: var(--space-xs) 0;">
+              <strong id="rep-s1-score" class="tabular" style="font-size: 1.5rem; color: var(--secondary);">۰ از ۴۰</strong>
+              <span id="rep-s1-pct" class="tag tag-sky tabular">۰٪</span>
+            </div>
+            <div class="progress-track">
+              <div id="rep-s1-bar" class="progress-fill" style="width: 0%; background: var(--sky-fill);"></div>
+            </div>
+          </div>
+
+          <div class="card card-green">
+            <span class="label-text">مرحله ۲: جمع و تفریق دهتایی</span>
+            <div style="display: flex; justify-content: space-between; align-items: baseline; margin: var(--space-xs) 0;">
+              <strong id="rep-s2-score" class="tabular" style="font-size: 1.5rem; color: var(--tertiary);">۰ از ۴۰</strong>
+              <span id="rep-s2-pct" class="tag tag-green tabular">۰٪</span>
+            </div>
+            <div class="progress-track">
+              <div id="rep-s2-bar" class="progress-fill" style="width: 0%; background: var(--green-fill);"></div>
+            </div>
+          </div>
+
+          <div class="card card-lemon">
+            <span class="label-text">مرحله ۳: حل مسئله و الگو</span>
+            <div style="display: flex; justify-content: space-between; align-items: baseline; margin: var(--space-xs) 0;">
+              <strong id="rep-s3-score" class="tabular" style="font-size: 1.5rem; color: var(--primary);">۰ از ۴۰</strong>
+              <span id="rep-s3-pct" class="tag tag-lemon tabular">۰٪</span>
+            </div>
+            <div class="progress-track">
+              <div id="rep-s3-bar" class="progress-fill" style="width: 0%; background: var(--primary);"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Detailed Question Summary Table -->
+        <div style="display: flex; flex-direction: column; gap: var(--space-sm);">
+          <h3>خلاصه وضعیت تک‌تک سوالات آزمون</h3>
+          <div class="summary-table-wrap">
+            <table class="summary-table">
+              <thead>
+                <tr>
+                  <th>مرحله</th>
+                  <th>موضوع سوال</th>
+                  <th>وضعیت پاسخ</th>
+                  <th>استفاده از راهنمایی</th>
+                  <th>امتیاز کسب‌شده</th>
+                </tr>
+              </thead>
+              <tbody id="report-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-md);">
+          <button type="button" class="btn btn-soft" onclick="goToStage(1)">
+            <i data-lucide="arrow-right" width="18" height="18" aria-hidden="true"></i>
+            <span>بازگشت به مراحل و مرور درسنامه‌ها</span>
+          </button>
+          <div style="display: flex; gap: var(--space-sm); flex-wrap: wrap;">
+            <button type="button" class="btn btn-secondary" onclick="downloadReportFile()">
+              <i data-lucide="download" width="18" height="18" aria-hidden="true"></i>
+              <span>دریافت فایل کارنامه</span>
+            </button>
+            <button type="button" class="btn btn-primary" onclick="handleResetApp(this)">
+              <i data-lucide="refresh-cw" width="18" height="18" aria-hidden="true"></i>
+              <span>آزمون مجدد با نام جدید</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================
+    // DATA DEFINITIONS (All strings use backtick template literals)
+    // =========================================================
+
+    const QUIZ_BANK = [
+      // STAGE 1: CLOCK & TIME
+      {
+        id: `s1_q1`,
+        stage: 1,
+        type: `mcq`,
+        topic: `خواندن ساعت عقربه‌ای`,
+        prompt: `اگر عقربه ساعت‌شمار بین ۷ و ۸ و عقربه دقیقه‌شمار روی عدد ۹ باشد، ساعت چند است؟`,
+        clockGraphic: { hour: 7, minute: 45 },
+        options: [
+          `۷ و ۹ دقیقه`,
+          `۷ و ۴۵ دقیقه (یک ربع به ۸)`,
+          `۹ و ۳۵ دقیقه`,
+          `۸ و ۱۵ دقیقه`
+        ],
+        correctIndex: 1,
+        hint: `فاصله بین هر دو عدد روی ساعت ۵ دقیقه است. وقتی دقیقه‌شمار روی عدد ۹ قرار دارد، باید بنویسیم: 9 × 5 = 45 دقیقه.`,
+        explain: `آفرین! عقربه ساعت‌شمار به ۸ نزدیک شده و دقیقه‌شمار روی ۹ یعنی ۴۵ دقیقه است؛ پس ساعت ۷:۴۵ (یک ربع مانده به ۸) می‌باشد.`
+      },
+      {
+        id: `s1_q2`,
+        stage: 1,
+        type: `fill`,
+        topic: `محاسبه مدت زمان خواندن قرآن`,
+        prompt: `ستاره دیروز ساعت 16:15 شروع به خواندن سوره‌های قرآن کریم کرد و ساعت 16:50 به پایان رساند. او چند دقیقه مشغول خواندن بوده است؟ (فقط عدد دقیقه را بنویس)`,
+        acceptedAnswers: [`35`, `۳۵`],
+        unitLabel: `دقیقه`,
+        hint: `چون هر دو زمان در ساعت ۱۶ هستند، کافی است دقیقه‌ها را از هم کم کنی: 50 - 15.`,
+        explain: `بسیار عالی! اختلاف دقیقه‌ها برابر 50 - 15 = 35 دقیقه است.`
+      },
+      {
+        id: `s1_q3`,
+        stage: 1,
+        type: `mcq`,
+        topic: `تبدیل به ساعت ۲۴ ساعته`,
+        prompt: `ساعت دیواری کلاس، ۳ و ۲۰ دقیقه بعدازظهر را نشان می‌دهد. این زمان در ساعت ۲۴ ساعته چگونه نمایش داده می‌شود؟`,
+        options: [
+          `03:20`,
+          `13:20`,
+          `15:20`,
+          `16:20`
+        ],
+        correctIndex: 2,
+        hint: `برای تبدیل ساعت‌های بعدازظهر به سیستم ۲۴ ساعته، عدد ۱۲ را به ساعت اضافه کن: 3 + 12.`,
+        explain: `دقیقاً درست است! 3 + 12 = 15 می‌شود، پس ساعت ۲۴ ساعته برابر 15:20 است.`
+      },
+      {
+        id: `s1_q4`,
+        stage: 1,
+        type: `fill`,
+        topic: `جمع زمان با عبور از ساعت`,
+        prompt: `مسابقه دوچرخه‌سواری ساعت 09:40 آغاز می‌شود و ۴۵ دقیقه طول می‌کشد. مسابقه در ساعت ۱۰ و چند دقیقه تمام می‌شود؟ (فقط عدد دقیقه بعد از ساعت ۱۰ را بنویس)`,
+        acceptedAnswers: [`25`, `۲۵`],
+        unitLabel: `دقیقه پس از ساعت ۱۰`,
+        hint: `از ساعت 09:40 تا 10:00 دقیقاً ۲۰ دقیقه فاصله داریم. باقی‌مانده زمان یعنی 45 - 20 را به ساعت ۱۰ اضافه کن.`,
+        explain: `هوشمندانه حل کردی! ۲۰ دقیقه تا ۱۰ می‌گذرد و ۲۵ دقیقه دیگر هم بعد از ۱۰ طول می‌کشد؛ یعنی ساعت 10:25.`
+      },
+
+      // STAGE 2: MENTAL ADDITION & SUBTRACTION (MAKING TENS)
+      {
+        id: `s2_q1`,
+        stage: 2,
+        type: `mcq`,
+        topic: `جمع ذهنی و رسیدن به دهتایی`,
+        prompt: `برای حل ذهنی جمع «42 + 8»، کدام زوج یکان با هم دهتایی می‌سازند و حاصل نهایی چند است؟`,
+        options: [
+          `۴ و ۸ دهتایی می‌سازند و حاصل ۴۸ می‌شود`,
+          `۲ و ۸ دهتایی می‌سازند و حاصل ۵۰ می‌شود`,
+          `۲ و ۴ دهتایی می‌سازند و حاصل ۵۲ می‌شود`,
+          `۲ و ۸ دهتایی می‌سازند و حاصل ۴۰ می‌شود`
+        ],
+        correctIndex: 1,
+        hint: `یکان عدد ۴۲ یعنی ۲ را با ۸ جمع کن تا یک بسته ۱۰تایی بسازد؛ سپس به ۴۰ اضافه کن.`,
+        explain: `فوق‌العاده! چون 2 + 8 = 10 می‌شود، داریم: 40 + 10 = 50.`
+      },
+      {
+        id: `s2_q2`,
+        stage: 2,
+        type: `fill`,
+        topic: `مسئله جمع با دهتایی (دوچرخه‌سواری)`,
+        prompt: `در یک مسیر دوچرخه‌سواری، ۳۴ نفر در حال دوچرخه‌سواری بودند و ۶ دوچرخه‌سوار دیگر به آن‌ها اضافه شدند. حالا چند نفر در حال دوچرخه‌سواری هستند؟`,
+        acceptedAnswers: [`40`, `۴۰`],
+        unitLabel: `نفر`,
+        hint: `در جمع 34 + 6، یکان ۴ با عدد ۶ یک بسته ۱۰تایی کامل می‌سازد و به ۳۰ اضافه می‌شود.`,
+        explain: `عالی! 30 + (4 + 6) = 30 + 10 = 40 نفر.`
+      },
+      {
+        id: `s2_q3`,
+        stage: 2,
+        type: `fill`,
+        topic: `تفریق از دهتایی کامل (مسئله مدادها)`,
+        prompt: `از ۴۰ مداد، ۷ مداد را برمی‌داریم (نمی‌خواهیم). با روش باز کردن یک دهتایی برای «40 - 7»، چند مداد باقی می‌ماند؟`,
+        acceptedAnswers: [`33`, `۳۳`],
+        unitLabel: `مداد`,
+        hint: `عدد ۴۰ را به صورت 30 + 10 بنویس. ابتدا 10 - 7 = 3 را حساب کن و به ۳۰ اضافه کن.`,
+        explain: `درست است! یک دهتایی از ۴۰ را باز کردیم: 30 + (10 - 7) = 33 مداد.`
+      },
+      {
+        id: `s2_q4`,
+        stage: 2,
+        type: `mcq`,
+        topic: `تفریق ذهنی با شکستن عدد (جشن نیمه شعبان)`,
+        prompt: `نسترن ۱۷ بسته شکلات آماده کرد و ۹ بسته را پخش کرد. با روش رسیدن به دهتایی برای «17 - 9»، ابتدا چند بسته کم می‌کنیم تا به ۱۰ برسیم و در نهایت چند بسته می‌ماند؟`,
+        options: [
+          `ابتدا ۷ تا کم می‌کنیم، بعد ۲ تا؛ پس ۸ بسته می‌ماند`,
+          `ابتدا ۹ تا کم می‌کنیم، بعد ۱ تا؛ پس ۷ بسته می‌ماند`,
+          `ابتدا ۷ تا کم می‌کنیم، بعد ۳ تا؛ پس ۹ بسته می‌ماند`,
+          `ابتدا ۶ تا کم می‌کنیم، بعد ۳ تا؛ پس ۸ بسته می‌ماند`
+        ],
+        correctIndex: 0,
+        hint: `برای رسیدن از ۱۷ به دهتایی ۱۰، باید ۷ تا کم کنی؛ چون کل عدد ۹ است، ۲ تای دیگر هم از ۱۰ کم می‌شود.`,
+        explain: `کاملاً درست! 17 - 7 = 10 و سپس 10 - 2 = 8 بسته شکلات باقی می‌ماند.`
+      },
+
+      // STAGE 3: PROBLEM SOLVING, SHOPPING & PATTERNS
+      {
+        id: `s3_q1`,
+        stage: 3,
+        type: `mcq`,
+        topic: `داده‌ها و خواسته‌ی مسئله (معمای خرگوش‌ها)`,
+        prompt: `چند خرگوش در حال بازی بودند. ۳ خرگوش دیگر به آن‌ها اضافه شدند و حالا ۱۰ خرگوش بازی می‌کنند. خواسته‌ی مسئله و تعداد خرگوش‌های اولیه کدام است؟`,
+        options: [
+          `خرگوش‌های اضافه‌شده مجهول است و برابر ۱۳ است`,
+          `تعداد خرگوش‌های اولیه مجهول است و برابر ۷ است`,
+          `کل خرگوش‌ها مجهول است و برابر ۱۰ است`,
+          `تعداد خرگوش‌های اولیه مجهول است و برابر ۶ است`
+        ],
+        correctIndex: 1,
+        hint: `رابطه مسئله به شکل «□ + 3 = 10» است. برای یافتن عدد اول، ۳ را از ۱۰ کم کن.`,
+        explain: `آفرین! خواسته‌ی مسئله تعداد خرگوش‌های اولیه است که با تفریق 10 - 3 = 7 به دست می‌آید.`
+      },
+      {
+        id: `s3_q2`,
+        stage: 3,
+        type: `fill`,
+        topic: `مقایسه داده‌ها (بازی محمد و مریم)`,
+        prompt: `در یک بازی فکری، محمد ۱۱ جواب درست و مریم ۶ جواب درست داده است. مریم چند جواب درست کمتر از محمد داده است؟`,
+        acceptedAnswers: [`5`, `۵`],
+        unitLabel: `جواب درست کمتر`,
+        hint: `در مسائل «چند تا کمتر» یا «چند تا بیشتر»، اختلاف دو عدد را با تفریق پیدا کن: 11 - 6.`,
+        explain: `دقیق! مریم 11 - 6 = 5 جواب درست کمتر از محمد داده است.`
+      },
+      {
+        id: `s3_q3`,
+        stage: 3,
+        type: `mcq`,
+        topic: `مسئله خرید و تقسیم بسته‌ای`,
+        prompt: `خانواده سارا برای کلاس نقاشی، ۴۸ مداد در بسته‌های ۶تایی خریده‌اند و سپس ۷ مداد را کنار گذاشته‌اند. چند بسته مداد خریده‌اند و چند مداد باقی مانده است؟`,
+        options: [
+          `۶ بسته و ۴۲ مداد باقی‌مانده`,
+          `۸ بسته و ۴۱ مداد باقی‌مانده`,
+          `۷ بسته و ۴۱ مداد باقی‌مانده`,
+          `۸ بسته و ۵۵ مداد باقی‌مانده`
+        ],
+        correctIndex: 1,
+        hint: `تعداد بسته‌ها از تقسیم 48 ÷ 6 و مدادهای باقی‌مانده از تفریق 48 - 7 به دست می‌آید.`,
+        explain: `عالی! 48 ÷ 6 = 8 بسته مداد و 48 - 7 = 41 مداد باقی می‌ماند.`
+      },
+      {
+        id: `s3_q4`,
+        stage: 3,
+        type: `fill`,
+        topic: `الگویابی و معمای عددی`,
+        prompt: `در معمای کتاب: «من عددی هستم که ۸ تا بیشتر از عدد ۴۷ است». این عدد چند است؟`,
+        acceptedAnswers: [`55`, `۵۵`],
+        unitLabel: ``,
+        hint: `عبارت «۸ تا بیشتر از ۴۷» یعنی جمع 47 + 8. عدد ۸ را به 3 + 5 بشکن تا ۴۷ به ۵۰ برسد!`,
+        explain: `هوشمندانه بود! 47 + 3 = 50 و سپس 50 + 5 = 55.`
+      }
+    ];
+
+    const TENS_PRESETS = [
+      {
+        eq: `24 + 6 = 30`,
+        tensCount: 2,
+        onesBase: 4,
+        onesAdd: 6,
+        mode: `add`,
+        steps: [
+          `گام ۱: عدد ۲۴ را باز می‌کنیم: ۲ بسته ده‌تایی (۲۰) و ۴ عدد یکی.`,
+          `گام ۲: ۶ واحد جدید را کنار ۴ واحد می‌گذاریم. چون 4 + 6 = 10، یک بسته ده‌تایی کامل ساخته می‌شود!`,
+          `گام ۳: حالا ۲ بسته قبلی + ۱ بسته جدید = ۳ بسته ده‌تایی، یعنی عدد ۳۰.`
+        ]
+      },
+      {
+        eq: `42 + 8 = 50`,
+        tensCount: 4,
+        onesBase: 2,
+        onesAdd: 8,
+        mode: `add`,
+        steps: [
+          `گام ۱: عدد ۴۲ برابر است با ۴ بسته ده‌تایی (۴۰) و ۲ عدد یکی.`,
+          `گام ۲: عدد ۸ را با ۲ یکی جفت می‌کنیم تا زوج طلایی 2 + 8 = 10 ساخته شود.`,
+          `گام ۳: ۴۰ به اضافه بسته ۱۰تایی جدید برابر ۵۰ می‌شود!`
+        ]
+      },
+      {
+        eq: `17 - 9 = 8`,
+        tensCount: 1,
+        onesBase: 7,
+        onesRemove: 9,
+        mode: `sub_break`,
+        steps: [
+          `گام ۱: عدد ۱۷ یعنی ۱ بسته ده‌تایی و ۷ واحد تکی. می‌خواهیم ۹ واحد کم کنیم.`,
+          `گام ۲: عدد ۹ را به 7 + 2 می‌شکنیم. ابتدا ۷ واحد تکی را برمی‌داریم تا دقیقاً به ۱۰ برسیم.`,
+          `گام ۳: حالا ۲ تای باقی‌مانده را از بسته ۱۰ کم می‌کنیم: 10 - 2 = 8.`
+        ]
+      },
+      {
+        eq: `40 - 7 = 33`,
+        tensCount: 4,
+        onesBase: 0,
+        onesRemove: 7,
+        mode: `sub_open`,
+        steps: [
+          `گام ۱: عدد ۴۰ یعنی ۴ بسته ده‌تایی کامل و صفر واحد تکی.`,
+          `گام ۲: یکی از بسته‌های ۱۰تایی را باز می‌کنیم (پس ۳ بسته ۱۰تایی دست‌نخورده می‌ماند).`,
+          `گام ۳: از بسته بازشده ۷ تا کم می‌کنیم (10 - 7 = 3). جواب نهایی برابر 30 + 3 = 33 است.`
+        ]
+      },
+      {
+        eq: `47 + 8 = 55`,
+        tensCount: 4,
+        onesBase: 7,
+        onesAdd: 8,
+        mode: `add_over`,
+        steps: [
+          `گام ۱: عدد ۴۷ شامل ۴ بسته ده‌تایی و ۷ واحد است. می‌خواهیم ۸ واحد اضافه کنیم.`,
+          `گام ۲: از ۸ واحد، ۳ واحد را برمی‌داریم تا با ۷ یکی جفت شود و دهتایی ۵۰ ساخته شود.`,
+          `گام ۳: ۵ واحد باقی‌مانده از ۸ به ۵۰ اضافه می‌شود و حاصل ۵۵ به دست می‌آید!`
+        ]
+      }
+    ];
+
+    const PROBLEM_DEMOS = [
+      {
+        text: `در یک بازی، محمد ۱۱ تا جواب درست و مریم ۶ تا جواب درست داده است. مریم چند تا جواب درست کمتر از محمد داده است؟`,
+        data: `محمد ۱۱ جواب درست داده و مریم ۶ جواب درست داده است.`,
+        goal: `مریم چند جواب درست کمتر از محمد داده است؟`,
+        plan: `مقایسه با عمل تفریق: 11 - 6 = 5 جواب درست کمتر.`
+      },
+      {
+        text: `چند خرگوش در حال بازی بودند. ۳ خرگوش دیگر به آن‌ها اضافه شدند. حالا ۱۰ خرگوش در حال بازی هستند. در ابتدا چند خرگوش بودند؟`,
+        data: `۳ خرگوش اضافه شده‌اند و مجموع نهایی ۱۰ خرگوش است.`,
+        goal: `تعداد خرگوش‌هایی که در ابتدا بازی می‌کردند.`,
+        plan: `رابطه جمعی مجهول: □ + 3 = 10 پس 10 - 3 = 7 خرگوش.`
+      },
+      {
+        text: `نسترن ۱۷ بسته شکلات برای جشن نیمه شعبان آماده کرد و ۹ بسته را بین دوستانش پخش کرد. چند بسته شکلات باقی مانده است؟`,
+        data: `۱۷ بسته شکلات آماده شده و ۹ بسته پخش شده است.`,
+        goal: `تعداد بسته‌های شکلات باقی‌مانده.`,
+        plan: `کم کردن با دهتایی: 17 - 7 = 10 و 10 - 2 = 8 بسته.`
+      }
+    ];
+
+    const PATTERN_DEMOS = [
+      {
+        items: [`12`, `17`, `22`, `27`, `32`, `37`],
+        rule: `قانون الگو: هر عدد ۵ واحد از عدد قبلی بیشتر است (+5). عدد بعدی ۴۲ خواهد بود.`
+      },
+      {
+        items: [`81`, `78`, `75`, `72`, `69`, `66`],
+        rule: `قانون الگو: هر مرحله ۳ واحد کم می‌شود (-3). عدد بعدی ۶۳ است.`
+      },
+      {
+        items: [`2 + 5 = 7`, `3 + 5 = 8`, `4 + 5 = 9`, `5 + 5 = 10`],
+        rule: `الگوی جدول کتاب: وقتی عدد اول ۱ واحد زیاد می‌شود و عدد دوم ۵ ثابت می‌ماند، حاصل هم ۱ واحد افزایش می‌یابد.`
+      }
+    ];
+
+    // =========================================================
+    // APPLICATION STATE
+    // =========================================================
+
+    const DEFAULT_STATE = {
+      studentName: ``,
+      currentView: `login`, // 'login' | 'stage-1' | 'stage-2' | 'stage-3' | 'stage-4'
+      stageTabs: { 1: `lesson`, 2: `lesson`, 3: `lesson` },
+      clockHour: 15,
+      clockMinute: 15,
+      tensPresetIdx: 0,
+      tensStepIdx: 0,
+      problemDemoIdx: 0,
+      patternDemoIdx: 0,
+      quizProgress: {}
+      // quizProgress[qId] = { attempts: number, solved: boolean, points: number, usedHint: boolean, lastSelected: string|number|null, feedbackType: 'correct'|'wrong'|null, feedbackMsg: string }
+    };
+
+    let appState = cloneDefaultState();
+
+    function cloneDefaultState() {
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+
+    // =========================================================
+    // PERSISTENCE & INITIALIZATION
+    // =========================================================
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        // Ignore transient storage issues gracefully
+      }
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign(cloneDefaultState(), saved);
+            if (!appState.stageTabs) appState.stageTabs = { 1: `lesson`, 2: `lesson`, 3: `lesson` };
+            if (!appState.quizProgress) appState.quizProgress = {};
+          }
+        }
+      } catch (err) {
+        appState = cloneDefaultState();
+      }
+
+      buildStaticClockFace();
+      renderAll();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    // =========================================================
+    // PERSIAN NUMERAL & NORMALIZATION HELPERS
+    // =========================================================
+
+    function toPersianDigits(input) {
+      const persian = [`۰`, `۱`, `۲`, `۳`, `۴`, `۵`, `۶`, `۷`, `۸`, `۹`];
+      return String(input).replace(/\d/g, function(d) {
+        return persian[Number(d)];
+      });
+    }
+
+    function normalizeDigits(str) {
+      return String(str || ``)
+        .trim()
+        .replace(/[۰-۹]/g, function(d) { return String(`۰۱۲۳۴۵۶۷۸۹`.indexOf(d)); })
+        .replace(/[٠-٩]/g, function(d) { return String(`٠١٢٣٤٥٦٧٨٩`.indexOf(d)); });
+    }
+
+    // =========================================================
+    // LOGIN & NAVIGATION HANDLERS (HOISTED FUNCTIONS)
+    // =========================================================
+
+    function handleStartAdventure(event) {
+      if (event) event.preventDefault();
+      const inputEl = document.getElementById(`student-name-input`);
+      const errEl = document.getElementById(`login-error-msg`);
+      if (!inputEl) return;
+
+      const nameVal = inputEl.value.trim();
+      if (nameVal.length < 2) {
+        inputEl.classList.add(`is-error`);
+        if (errEl) errEl.classList.remove(`hidden`);
+        inputEl.focus();
+        return;
+      }
+
+      inputEl.classList.remove(`is-error`);
+      if (errEl) errEl.classList.add(`hidden`);
+
+      appState.studentName = nameVal;
+      appState.currentView = `stage-1`;
+      persistState();
+      renderAll();
+    }
+
+    function goToStage(stageNum) {
+      if (!appState.studentName) return;
+      appState.currentView = `stage-` + stageNum;
+      persistState();
+      renderAll();
+    }
+
+    function switchStageTab(stageNum, tabName) {
+      appState.stageTabs[stageNum] = tabName;
+      persistState();
+      renderStageTabs(stageNum);
+      if (tabName === `quiz`) {
+        renderQuizForStage(stageNum);
+      }
+      refreshIcons();
+    }
+
+    function handleResetApp(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.innerHTML = `<i data-lucide="alert-triangle" width="16" height="16" aria-hidden="true"></i><span>مطمئنی؟ دوباره کلیک کن</span>`;
+        refreshIcons();
+        setTimeout(function() {
+          if (btn && btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            renderTopBar();
+          }
+        }, 4000);
+        return;
+      }
+
+      btn.dataset.armed = `false`;
+      appState = cloneDefaultState();
+      persistState();
+      const nameInput = document.getElementById(`student-name-input`);
+      if (nameInput) nameInput.value = ``;
+      renderAll();
+    }
+
+    // =========================================================
+    // INTERACTIVE CLOCK LAB (STAGE 1)
+    // =========================================================
+
+    function buildStaticClockFace() {
+      const ticksLayer = document.getElementById(`clock-ticks-layer`);
+      const numsLayer = document.getElementById(`clock-numbers-layer`);
+      if (!ticksLayer || !numsLayer) return;
+
+      let ticksHtml = ``;
+      let numsHtml = ``;
+      for (let i = 0; i < 60; i++) {
+        const angle = (i * 6 - 90) * Math.PI / 180;
+        const isHour = i % 5 === 0;
+        const rOuter = 94;
+        const rInner = isHour ? 83 : 89;
+        const x1 = 110 + rInner * Math.cos(angle);
+        const y1 = 110 + rInner * Math.sin(angle);
+        const x2 = 110 + rOuter * Math.cos(angle);
+        const y2 = 110 + rOuter * Math.sin(angle);
+        ticksHtml += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${isHour ? `var(--primary)` : `var(--outline)`}" stroke-width="${isHour ? 3 : 1.2}" stroke-linecap="round"></line>`;
+      }
+      for (let h = 1; h <= 12; h++) {
+        const angle = (h * 30 - 90) * Math.PI / 180;
+        const rNum = 68;
+        const x = 110 + rNum * Math.cos(angle);
+        const y = 110 + rNum * Math.sin(angle) + 5;
+        numsHtml += `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" fill="var(--on-surface)" font-size="14" font-weight="800">${toPersianDigits(h)}</text>`;
+      }
+      ticksLayer.innerHTML = ticksHtml;
+      numsLayer.innerHTML = numsHtml;
+    }
+
+    function adjustClock(dh, dm) {
+      let totalMin = appState.clockHour * 60 + appState.clockMinute + dh * 60 + dm;
+      totalMin = ((totalMin % 1440) + 1440) % 1440;
+      appState.clockHour = Math.floor(totalMin / 60);
+      appState.clockMinute = totalMin % 60;
+      persistState();
+      renderClockLab();
+    }
+
+    function setClockTime(h, m) {
+      appState.clockHour = h;
+      appState.clockMinute = m;
+      persistState();
+      renderClockLab();
+    }
+
+    function renderClockLab() {
+      const h24 = appState.clockHour;
+      const min = appState.clockMinute;
+
+      const hourHand = document.getElementById(`clock-hour-hand`);
+      const minHand = document.getElementById(`clock-minute-hand`);
+      const digitalEl = document.getElementById(`clock-digital-24`);
+      const persianEl = document.getElementById(`clock-persian-readout`);
+      const expEl = document.getElementById(`clock-explanation-text`);
+
+      const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
+      const hourAngle = ((h12 % 12) * 30 + min * 0.5 - 90) * Math.PI / 180;
+      const minAngle = (min * 6 - 90) * Math.PI / 180;
+
+      if (hourHand) {
+        hourHand.setAttribute(`x2`, (110 + 48 * Math.cos(hourAngle)).toFixed(1));
+        hourHand.setAttribute(`y2`, (110 + 48 * Math.sin(hourAngle)).toFixed(1));
+      }
+      if (minHand) {
+        minHand.setAttribute(`x2`, (110 + 74 * Math.cos(minAngle)).toFixed(1));
+        minHand.setAttribute(`y2`, (110 + 74 * Math.sin(minAngle)).toFixed(1));
+      }
+      if (digitalEl) {
+        const hhStr = String(h24).padStart(2, `0`);
+        const mmStr = String(min).padStart(2, `0`);
+        digitalEl.textContent = `${hhStr}:${mmStr}`;
+      }
+
+      const period = h24 < 12 ? `صبح` : (h24 < 18 ? `بعدازظهر` : `شب`);
+      let specialNote = ``;
+      if (min === 0) specialNote = `(رأس ساعت)`;
+      else if (min === 15) specialNote = `(یک ربع از ${toPersianDigits(h12)} گذشته)`;
+      else if (min === 30) specialNote = `(نیم)`;
+      else if (min === 45) {
+        const nextH = h12 === 12 ? 1 : h12 + 1;
+        specialNote = `(یک ربع به ${toPersianDigits(nextH)})`;
+      }
+
+      if (persianEl) {
+        persianEl.textContent = `${toPersianDigits(h12)} و ${toPersianDigits(min)} دقیقه ${period} ${specialNote}`;
+      }
+
+      if (expEl) {
+        const exactTick = min % 5 === 0
+          ? `عقربه بزرگ دقیقاً روی عدد ${toPersianDigits(min === 0 ? 12 : min / 5)} است (${min === 0 ? `0` : `${min / 5} × 5 = ${min}`} دقیقه).`
+          : `عقربه بزرگ به اندازه ${toPersianDigits(min)} خط کوچک از عدد ۱۲ حرکت کرده است.`;
+        const convNote = h24 >= 12 && h24 !== 12
+          ? ` در سیستم ۲۴ ساعته: ${h12} + 12 = ${h24}.`
+          : ``;
+        expEl.innerHTML = `عقربه ساعت‌شمار روی یا بعد از ${toPersianDigits(h12)} است. ${exactTick}${convNote ? `<bdi dir="ltr">${convNote}</bdi>` : ``}`;
+      }
+    }
+
+    // =========================================================
+    // INTERACTIVE MAKING-TENS LAB (STAGE 2)
+    // =========================================================
+
+    function selectTensPreset(idx) {
+      appState.tensPresetIdx = idx;
+      appState.tensStepIdx = 0;
+      persistState();
+      renderTensLab();
+    }
+
+    function stepTensLesson(delta) {
+      const next = Math.max(0, Math.min(2, appState.tensStepIdx + delta));
+      appState.tensStepIdx = next;
+      persistState();
+      renderTensLab();
+    }
+
+    function renderTensLab() {
+      const preset = TENS_PRESETS[appState.tensPresetIdx] || TENS_PRESETS[0];
+      const step = appState.tensStepIdx;
+
+      const btnWrap = document.getElementById(`tens-preset-buttons`);
+      if (btnWrap) {
+        const btns = btnWrap.querySelectorAll(`button`);
+        btns.forEach(function(b, idx) {
+          b.className = idx === appState.tensPresetIdx ? `btn btn-primary` : `btn btn-soft`;
+        });
+      }
+
+      const eqEl = document.getElementById(`tens-eq-display`);
+      const badgeEl = document.getElementById(`tens-step-badge`);
+      const blocksEl = document.getElementById(`tens-visual-blocks`);
+      const expEl = document.getElementById(`tens-step-explanation`);
+
+      if (eqEl) {
+        eqEl.textContent = step === 2 ? preset.eq : preset.eq.split(`=`)[0] + ` = ?`;
+      }
+      if (badgeEl) {
+        badgeEl.textContent = `گام ${toPersianDigits(step + 1)} از ۳`;
+      }
+      if (expEl) {
+        expEl.textContent = preset.steps[step];
+      }
+
+      if (blocksEl) {
+        let html = ``;
+        if (preset.mode === `add`) {
+          const totalTens = step === 2 ? preset.tensCount + 1 : preset.tensCount;
+          for (let t = 0; t < totalTens; t++) {
+            html += `<span class="ten-rod">بسته ۱۰تایی</span>`;
+          }
+          if (step < 2) {
+            for (let o = 0; o < preset.onesBase; o++) {
+              html += `<span class="one-cube">۱</span>`;
+            }
+            if (step === 1) {
+              for (let a = 0; a < preset.onesAdd; a++) {
+                html += `<span class="one-cube partner">+۱</span>`;
+              }
+            }
+          }
+        } else if (preset.mode === `add_over`) {
+          const totalTens = step === 2 ? preset.tensCount + 1 : preset.tensCount;
+          for (let t = 0; t < totalTens; t++) {
+            html += `<span class="ten-rod">بسته ۱۰تایی</span>`;
+          }
+          if (step === 0) {
+            for (let o = 0; o < preset.onesBase; o++) html += `<span class="one-cube">۱</span>`;
+          } else if (step === 1) {
+            for (let o = 0; o < 7; o++) html += `<span class="one-cube">۱</span>`;
+            for (let a = 0; a < 3; a++) html += `<span class="one-cube partner">+۱</span>`;
+            for (let r = 0; r < 5; r++) html += `<span class="one-cube">+۱</span>`;
+          } else {
+            for (let r = 0; r < 5; r++) html += `<span class="one-cube">۱</span>`;
+          }
+        } else if (preset.mode === `sub_break`) {
+          if (step === 0) {
+            html += `<span class="ten-rod">بسته ۱۰تایی</span>`;
+            for (let o = 0; o < 7; o++) html += `<span class="one-cube">۱</span>`;
+          } else if (step === 1) {
+            html += `<span class="ten-rod">بسته ۱۰تایی</span>`;
+            for (let o = 0; o < 7; o++) html += `<span class="one-cube removed">۱</span>`;
+          } else {
+            for (let o = 0; o < 8; o++) html += `<span class="one-cube">۱</span>`;
+            html += `<span class="one-cube removed">۱</span><span class="one-cube removed">۱</span>`;
+          }
+        } else if (preset.mode === `sub_open`) {
+          if (step === 0) {
+            for (let t = 0; t < 4; t++) html += `<span class="ten-rod">بسته ۱۰تایی</span>`;
+          } else if (step === 1) {
+            for (let t = 0; t < 3; t++) html += `<span class="ten-rod">بسته ۱۰تایی</span>`;
+            for (let o = 0; o < 10; o++) html += `<span class="one-cube partner">۱</span>`;
+          } else {
+            for (let t = 0; t < 3; t++) html += `<span class="ten-rod">بسته ۱۰تایی</span>`;
+            for (let o = 0; o < 3; o++) html += `<span class="one-cube">۱</span>`;
+            for (let r = 0; r < 7; r++) html += `<span class="one-cube removed">۱</span>`;
+          }
+        }
+        blocksEl.innerHTML = html;
+      }
+    }
+
+    // =========================================================
+    // INTERACTIVE PROBLEM & PATTERN LAB (STAGE 3)
+    // =========================================================
+
+    function selectProblemDemo(idx) {
+      appState.problemDemoIdx = idx;
+      persistState();
+      renderProblemLab();
+    }
+
+    function selectPatternDemo(idx) {
+      appState.patternDemoIdx = idx;
+      persistState();
+      renderProblemLab();
+    }
+
+    function renderProblemLab() {
+      const pDemo = PROBLEM_DEMOS[appState.problemDemoIdx] || PROBLEM_DEMOS[0];
+      const pBtns = document.getElementById(`problem-preset-buttons`);
+      if (pBtns) {
+        pBtns.querySelectorAll(`button`).forEach(function(b, idx) {
+          b.className = idx === appState.problemDemoIdx ? `btn btn-primary` : `btn btn-soft`;
+        });
+      }
+      const pText = document.getElementById(`problem-demo-text`);
+      const pData = document.getElementById(`problem-demo-data`);
+      const pGoal = document.getElementById(`problem-demo-goal`);
+      const pPlan = document.getElementById(`problem-demo-plan`);
+      if (pText) pText.textContent = pDemo.text;
+      if (pData) pData.textContent = pDemo.data;
+      if (pGoal) pGoal.textContent = pDemo.goal;
+      if (pPlan) pPlan.innerHTML = `<bdi dir="ltr">${pDemo.plan}</bdi>`;
+
+      const patDemo = PATTERN_DEMOS[appState.patternDemoIdx] || PATTERN_DEMOS[0];
+      const patBtns = document.getElementById(`pattern-preset-buttons`);
+      if (patBtns) {
+        patBtns.querySelectorAll(`button`).forEach(function(b, idx) {
+          b.className = idx === appState.patternDemoIdx ? `btn btn-secondary` : `btn btn-soft`;
+        });
+      }
+      const patRow = document.getElementById(`pattern-tiles-row`);
+      const patRule = document.getElementById(`pattern-rule-text`);
+      if (patRow) {
+        patRow.innerHTML = patDemo.items.map(function(item) {
+          return `<span class="tag tag-sky tabular" style="font-size: 1rem; padding: var(--space-xs) var(--space-md);"><bdi dir="ltr">${item}</bdi></span>`;
+        }).join(`<i data-lucide="arrow-left" width="16" height="16" aria-hidden="true"></i>`);
+      }
+      if (patRule) patRule.textContent = patDemo.rule;
+    }
+
+    // =========================================================
+    // QUIZ RENDERING & EVALUATION
+    // =========================================================
+
+    function getQuestionState(qId) {
+      if (!appState.quizProgress[qId]) {
+        appState.quizProgress[qId] = {
+          attempts: 0,
+          solved: false,
+          points: 0,
+          usedHint: false,
+          lastSelected: null,
+          feedbackType: null,
+          feedbackMsg: ``
+        };
+      }
+      return appState.quizProgress[qId];
+    }
+
+    function buildInlineClockSvg(hour, minute) {
+      const h12 = hour % 12 === 0 ? 12 : hour % 12;
+      const hAng = ((h12 % 12) * 30 + minute * 0.5 - 90) * Math.PI / 180;
+      const mAng = (minute * 6 - 90) * Math.PI / 180;
+      let marks = ``;
+      for (let h = 1; h <= 12; h++) {
+        const ang = (h * 30 - 90) * Math.PI / 180;
+        const x = 80 + 52 * Math.cos(ang);
+        const y = 80 + 52 * Math.sin(ang) + 4;
+        marks += `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" fill="var(--on-surface)" font-size="11" font-weight="800">${toPersianDigits(h)}</text>`;
+      }
+      return `
+        <div style="display: flex; justify-content: center; background: var(--surface-container); padding: var(--space-md); border-radius: var(--rounded); width: fit-content;">
+          <svg viewBox="0 0 160 160" width="144" height="144" role="img" aria-label="ساعت سوال">
+            <circle cx="80" cy="80" r="72" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="5"></circle>
+            ${marks}
+            <line x1="80" y1="80" x2="${(80 + 34 * Math.cos(hAng)).toFixed(1)}" y2="${(80 + 34 * Math.sin(hAng)).toFixed(1)}" stroke="var(--on-surface)" stroke-width="5.5" stroke-linecap="round"></line>
+            <line x1="80" y1="80" x2="${(80 + 54 * Math.cos(mAng)).toFixed(1)}" y2="${(80 + 54 * Math.sin(mAng)).toFixed(1)}" stroke="var(--primary)" stroke-width="3.5" stroke-linecap="round"></line>
+            <circle cx="80" cy="80" r="5" fill="var(--primary)"></circle>
+          </svg>
+        </div>
+      `;
+    }
+
+    function renderQuizForStage(stageNum) {
+      const container = document.getElementById(`panel-s${stageNum}-quiz`);
+      if (!container) return;
+
+      const questions = QUIZ_BANK.filter(function(q) { return q.stage === stageNum; });
+      const letters = [`الف`, `ب`, `ج`, `د`];
+
+      let html = ``;
+      questions.forEach(function(q, index) {
+        const qState = getQuestionState(q.id);
+        const solvedClass = qState.solved ? ` answered-correct` : ``;
+        const pointsBadge = qState.solved
+          ? `<span class="tag tag-green tabular">+${toPersianDigits(qState.points)} امتیاز ثبت شد</span>`
+          : `<span class="tag tag-purple tabular">۱۰ امتیاز</span>`;
+
+        html += `<article class="question-card${solvedClass}" id="card-${q.id}">`;
+        html += `
+          <div class="question-head">
+            <div style="display: flex; align-items: center; gap: var(--space-sm); flex-wrap: wrap;">
+              <span class="tag tag-sky tabular">سوال ${toPersianDigits(index + 1)}</span>
+              <span class="label-text">${q.topic}</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: var(--space-sm);">
+              ${pointsBadge}
+              <button type="button" class="btn btn-lemon" style="min-height: 38px; padding: var(--space-xs) var(--space-md); font-size: 0.85rem;" onclick="toggleQuestionHint('${q.id}')">
+                <i data-lucide="sparkles" width="15" height="15" aria-hidden="true"></i>
+                <span>راهنمایی</span>
+              </button>
+            </div>
+          </div>
+        `;
+
+        html += `<h3 style="line-height: 1.6;">${q.prompt}</h3>`;
+
+        if (q.clockGraphic) {
+          html += buildInlineClockSvg(q.clockGraphic.hour, q.clockGraphic.minute);
+        }
+
+        if (qState.usedHint) {
+          html += `
+            <div class="hint-box">
+              <i data-lucide="lightbulb" width="20" height="20" style="flex-shrink: 0; margin-top: 2px;" aria-hidden="true"></i>
+              <span><strong>نکته راهنما:</strong> ${q.hint}</span>
+            </div>
+          `;
+        }
+
+        if (q.type === `mcq`) {
+          html += `<div class="options-grid">`;
+          q.options.forEach(function(opt, optIdx) {
+            let optClass = `option-btn`;
+            if (qState.solved && optIdx === q.correctIndex) {
+              optClass += ` selected-correct`;
+            } else if (qState.lastSelected === optIdx && qState.feedbackType === `wrong`) {
+              optClass += ` selected-wrong`;
+            }
+            const disabledAttr = qState.solved ? `disabled` : ``;
+            html += `
+              <button type="button" class="${optClass}" ${disabledAttr} onclick="submitMcqAnswer('${q.id}', ${optIdx})">
+                <span class="option-letter">${letters[optIdx]}</span>
+                <span>${opt}</span>
+              </button>
+            `;
+          });
+          html += `</div>`;
+        } else {
+          const inputId = `fill-input-${q.id}`;
+          const prevVal = qState.lastSelected !== null ? String(qState.lastSelected) : ``;
+          const disabledAttr = qState.solved ? `disabled` : ``;
+          html += `
+            <div class="input-row">
+              <div class="field-group" style="flex: 1 1 200px; max-width: 320px;">
+                <label for="${inputId}" class="field-label">پاسخ عددی خود را بنویس (${q.unitLabel || `عدد`}):</label>
+                <input
+                  id="${inputId}"
+                  type="text"
+                  inputmode="numeric"
+                  class="pill-input tabular"
+                  placeholder="عدد پاسخ..."
+                  value="${prevVal}"
+                  ${disabledAttr}
+                  onkeydown="if(event.key==='Enter'){ event.preventDefault(); submitFillAnswer('${q.id}'); }"
+                >
+              </div>
+              <button type="button" class="btn btn-primary" ${disabledAttr} onclick="submitFillAnswer('${q.id}')">
+                <i data-lucide="check" width="18" height="18" aria-hidden="true"></i>
+                <span>بررسی پاسخ</span>
+              </button>
+            </div>
+          `;
+        }
+
+        if (qState.feedbackMsg) {
+          html += `
+            <div class="feedback-banner ${qState.feedbackType}" role="status">
+              <i data-lucide="${qState.feedbackType === `correct` ? `check-circle-2` : `x-circle`}" width="20" height="20" style="flex-shrink: 0; margin-top: 2px;" aria-hidden="true"></i>
+              <span>${qState.feedbackMsg}</span>
+            </div>
+          `;
+        }
+
+        html += `</article>`;
+      });
+
+      // Stage footer action button
+      const nextStageNum = stageNum + 1;
+      const nextLabel = stageNum < 3 ? `رفتن به مرحله ${toPersianDigits(nextStageNum)}` : `مشاهده کارنامه جامع نهایی`;
+      html += `
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-md); margin-top: var(--space-sm);">
+          <button type="button" class="btn btn-soft" onclick="switchStageTab(${stageNum}, 'lesson')">
+            <i data-lucide="book-open" width="18" height="18" aria-hidden="true"></i>
+            <span>بازگشت به درسنامه</span>
+          </button>
+          <button type="button" class="btn btn-green" onclick="goToStage(${nextStageNum})">
+            <span>${nextLabel}</span>
+            <i data-lucide="arrow-left" width="18" height="18" aria-hidden="true"></i>
+          </button>
+        </div>
+      `;
+
+      container.innerHTML = html;
+      refreshIcons();
+    }
+
+    function toggleQuestionHint(qId) {
+      const qState = getQuestionState(qId);
+      qState.usedHint = !qState.usedHint;
+      const q = QUIZ_BANK.find(function(item) { return item.id === qId; });
+      persistState();
+      if (q) renderQuizForStage(q.stage);
+    }
+
+    function submitMcqAnswer(qId, optIdx) {
+      const q = QUIZ_BANK.find(function(item) { return item.id === qId; });
+      if (!q) return;
+      const qState = getQuestionState(qId);
+      if (qState.solved) return;
+
+      qState.attempts += 1;
+      qState.lastSelected = optIdx;
+
+      if (optIdx === q.correctIndex) {
+        qState.solved = true;
+        qState.points = qState.attempts === 1 ? 10 : 5;
+        qState.feedbackType = `correct`;
+        qState.feedbackMsg = `${q.explain} (+${toPersianDigits(qState.points)} امتیاز)`;
+      } else {
+        qState.feedbackType = `wrong`;
+        qState.feedbackMsg = `این گزینه درست نیست! می‌توانی از دکمه «راهنمایی» کمک بگیری و دوباره انتخاب کنی.`;
+      }
+
+      persistState();
+      renderTopBar();
+      renderStageNav();
+      renderQuizForStage(q.stage);
+    }
+
+    function submitFillAnswer(qId) {
+      const q = QUIZ_BANK.find(function(item) { return item.id === qId; });
+      if (!q) return;
+      const qState = getQuestionState(qId);
+      if (qState.solved) return;
+
+      const inputEl = document.getElementById(`fill-input-${qId}`);
+      if (!inputEl) return;
+
+      const raw = inputEl.value.trim();
+      const normalized = normalizeDigits(raw);
+
+      if (!normalized) {
+        qState.feedbackType = `wrong`;
+        qState.feedbackMsg = `لطفاً ابتدا عدد پاسخ را داخل کادر بنویس.`;
+        renderQuizForStage(q.stage);
+        return;
+      }
+
+      qState.attempts += 1;
+      qState.lastSelected = raw;
+
+      const isMatch = q.acceptedAnswers.some(function(ans) {
+        return normalizeDigits(ans) === normalized;
+      });
+
+      if (isMatch) {
+        qState.solved = true;
+        qState.points = qState.attempts === 1 ? 10 : 5;
+        qState.feedbackType = `correct`;
+        qState.feedbackMsg = `${q.explain} (+${toPersianDigits(qState.points)} امتیاز)`;
+      } else {
+        qState.feedbackType = `wrong`;
+        qState.feedbackMsg = `پاسخ «${raw}» درست نبود. نکته راهنما را بخوان و دوباره حساب کن!`;
+      }
+
+      persistState();
+      renderTopBar();
+      renderStageNav();
+      renderQuizForStage(q.stage);
+    }
+
+    // =========================================================
+    // SCORE, PROGRESS & FINAL REPORT CARD
+    // =========================================================
+
+    function computeStats() {
+      let totalScore = 0;
+      let solvedCount = 0;
+      const perStage = { 1: { score: 0, solved: 0 }, 2: { score: 0, solved: 0 }, 3: { score: 0, solved: 0 } };
+
+      QUIZ_BANK.forEach(function(q) {
+        const st = getQuestionState(q.id);
+        if (st.solved) {
+          solvedCount += 1;
+          totalScore += st.points;
+          perStage[q.stage].score += st.points;
+          perStage[q.stage].solved += 1;
+        }
+      });
+
+      const pct = Math.round((totalScore / 120) * 100);
+      return { totalScore, solvedCount, perStage, pct };
+    }
+
+    function renderReportCard() {
+      const stats = computeStats();
+      const nameEl = document.getElementById(`report-student-heading`);
+      const encEl = document.getElementById(`report-encouragement`);
+      const medalTitleEl = document.getElementById(`report-medal-title`);
+      const medalIconEl = document.getElementById(`report-medal-icon`);
+      const pctBigEl = document.getElementById(`report-percent-big`);
+      const scoreSubEl = document.getElementById(`report-score-sub`);
+
+      if (nameEl) {
+        nameEl.textContent = `کارنامه جامع ${appState.studentName || `دانش‌آموز`}`;
+      }
+
+      let medalTitle = ``;
+      let encText = ``;
+      let medalColor = `var(--primary)`;
+
+      if (stats.pct >= 90) {
+        medalTitle = `مدال طلای ریاضی`;
+        encText = `درخشش فوق‌العاده! تمام مفاهیم ساعت، جمع و تفریق دهتایی و حل مسئله را با تسلط کامل پشت سر گذاشتی.`;
+        medalColor = `var(--lemon-border)`;
+      } else if (stats.pct >= 70) {
+        medalTitle = `مدال نقره پیشرفت`;
+        encText = `عملکرد بسیار خوب و دقیق! با یک مرور کوتاه روی سوالاتی که بیش از یک تلاش داشتی، به امتیاز کامل می‌رسی.`;
+        medalColor = `var(--secondary)`;
+      } else if (stats.pct >= 45) {
+        medalTitle = `مدال برنز تلاش`;
+        encText = `شروع خوبی داشتی! پیشنهاد می‌شود دوباره بخش درسنامه‌های تعاملی را امتحان کنی تا مهارتت دوچندان شود.`;
+        medalColor = `var(--tertiary)`;
+      } else {
+        medalTitle = `نشان کاوشگر ریاضی`;
+        encText = `هنوز تمام سوالات مراحل را کامل نکرده‌ای یا نیاز به تمرین بیشتری داری. برگرد به مراحل و با راهنمایی‌ها امتیازت را بالا ببر!`;
+        medalColor = `var(--primary)`;
+      }
+
+      if (medalTitleEl) medalTitleEl.textContent = medalTitle;
+      if (encEl) encEl.textContent = encText;
+      if (medalIconEl) medalIconEl.style.color = medalColor;
+      if (pctBigEl) pctBigEl.textContent = `${toPersianDigits(stats.pct)}٪`;
+      if (scoreSubEl) scoreSubEl.textContent = `${toPersianDigits(stats.totalScore)} از ۱۲۰ امتیاز`;
+
+      [1, 2, 3].forEach(function(s) {
+        const sScore = stats.perStage[s].score;
+        const sPct = Math.round((sScore / 40) * 100);
+        const scoreEl = document.getElementById(`rep-s${s}-score`);
+        const pctEl = document.getElementById(`rep-s${s}-pct`);
+        const barEl = document.getElementById(`rep-s${s}-bar`);
+        if (scoreEl) scoreEl.textContent = `${toPersianDigits(sScore)} از ۴۰`;
+        if (pctEl) pctEl.textContent = `${toPersianDigits(sPct)}٪`;
+        if (barEl) barEl.style.width = `${sPct}%`;
+      });
+
+      const tbody = document.getElementById(`report-table-body`);
+      if (tbody) {
+        const stageNames = { 1: `ساعت و زمان`, 2: `دهتایی ذهنی`, 3: `حل مسئله و الگو` };
+        tbody.innerHTML = QUIZ_BANK.map(function(q) {
+          const st = getQuestionState(q.id);
+          let statusBadge = `<span class="tag tag-purple">پاسخ داده نشده</span>`;
+          if (st.solved && st.attempts === 1) statusBadge = `<span class="tag tag-green">درست (تلاش اول)</span>`;
+          else if (st.solved) statusBadge = `<span class="tag tag-sky">درست (تلاش ${toPersianDigits(st.attempts)})</span>`;
+          else if (st.attempts > 0) statusBadge = `<span class="tag tag-lemon">در حال تلاش</span>`;
+
+          const hintTxt = st.usedHint ? `بله` : `خیر`;
+          return `
+            <tr>
+              <td>${stageNames[q.stage]}</td>
+              <td>${q.topic}</td>
+              <td>${statusBadge}</td>
+              <td>${hintTxt}</td>
+              <td class="tabular">${toPersianDigits(st.points)} از ۱۰</td>
+            </tr>
+          `;
+        }).join(``);
+      }
+    }
+
+    function downloadReportFile() {
+      const stats = computeStats();
+      const lines = [
+        `کارنامه جامع ریاضی پایه ششم`,
+        `نام دانش‌آموز: ${appState.studentName}`,
+        `طراح برنامه: سحر خانی`,
+        `امتیاز کل: ${stats.totalScore} از 120 (${stats.pct}%)`,
+        `----------------------------------------`,
+        `مرحله ۱ (خواندن ساعت و زمان): ${stats.perStage[1].score} از 40`,
+        `مرحله ۲ (جمع و تفریق دهتایی): ${stats.perStage[2].score} از 40`,
+        `مرحله ۳ (حل مسئله و الگو): ${stats.perStage[3].score} از 40`,
+        `----------------------------------------`
+      ];
+
+      QUIZ_BANK.forEach(function(q, idx) {
+        const st = getQuestionState(q.id);
+        lines.push(`${idx + 1}. ${q.topic}: ${st.points}/10 (تلاش: ${st.attempts})`);
+      });
+
+      const content = lines.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `karnameh-riazi-6.txt`
+        });
+      }
+    }
+
+    // =========================================================
+    // MASTER RENDERERS
+    // =========================================================
+
+    function renderTopBar() {
+      const stats = computeStats();
+      const studentPill = document.getElementById(`hud-student-pill`);
+      const studentNameEl = document.getElementById(`hud-student-name`);
+      const scoreEl = document.getElementById(`hud-total-score`);
+      const resetBtn = document.getElementById(`btn-reset-app`);
+
+      if (scoreEl) scoreEl.textContent = toPersianDigits(stats.totalScore);
+
+      if (appState.studentName) {
+        if (studentPill) studentPill.classList.remove(`hidden`);
+        if (studentNameEl) studentNameEl.textContent = appState.studentName;
+        if (resetBtn) {
+          resetBtn.classList.remove(`hidden`);
+          resetBtn.innerHTML = `<i data-lucide="rotate-ccw" width="16" height="16" aria-hidden="true"></i><span>شروع مجدد</span>`;
+        }
+      } else {
+        if (studentPill) studentPill.classList.add(`hidden`);
+        if (resetBtn) resetBtn.classList.add(`hidden`);
+      }
+    }
+
+    function renderStageNav() {
+      const stats = computeStats();
+      const navShell = document.getElementById(`nav-shell`);
+      if (navShell) {
+        if (appState.studentName) navShell.classList.remove(`hidden`);
+        else navShell.classList.add(`hidden`);
+      }
+
+      const progLabel = document.getElementById(`progress-label`);
+      const progBar = document.getElementById(`global-progressbar`);
+      const progFill = document.getElementById(`global-progress-fill`);
+      if (progLabel) progLabel.textContent = `${toPersianDigits(stats.solvedCount)} از ۱۲ سوال پاسخ داده شده`;
+      if (progBar) progBar.setAttribute(`aria-valuenow`, String(stats.solvedCount));
+      if (progFill) progFill.style.width = `${Math.round((stats.solvedCount / 12) * 100)}%`;
+
+      [1, 2, 3, 4].forEach(function(s) {
+        const btn = document.getElementById(`nav-stage-${s}`);
+        if (!btn) return;
+        btn.classList.remove(`active`, `completed`);
+        if (appState.currentView === `stage-${s}`) {
+          btn.classList.add(`active`);
+        } else if (s <= 3 && stats.perStage[s].solved === 4) {
+          btn.classList.add(`completed`);
+        }
+      });
+
+      [1, 2, 3].forEach(function(s) {
+        const countEl = document.getElementById(`s${s}-done-count`);
+        if (countEl) countEl.textContent = toPersianDigits(stats.perStage[s].solved);
+      });
+    }
+
+    function renderStageTabs(stageNum) {
+      const activeTab = appState.stageTabs[stageNum] || `lesson`;
+      const lessonTab = document.getElementById(`tab-s${stageNum}-lesson`);
+      const quizTab = document.getElementById(`tab-s${stageNum}-quiz`);
+      const lessonPanel = document.getElementById(`panel-s${stageNum}-lesson`);
+      const quizPanel = document.getElementById(`panel-s${stageNum}-quiz`);
+
+      if (lessonTab) lessonTab.classList.toggle(`active`, activeTab === `lesson`);
+      if (quizTab) quizTab.classList.toggle(`active`, activeTab === `quiz`);
+      if (lessonPanel) lessonPanel.classList.toggle(`hidden`, activeTab !== `lesson`);
+      if (quizPanel) quizPanel.classList.toggle(`hidden`, activeTab !== `quiz`);
+    }
+
+    function renderViews() {
+      const views = [`login`, `stage-1`, `stage-2`, `stage-3`, `stage-4`];
+      const activeView = appState.studentName ? appState.currentView : `login`;
+
+      views.forEach(function(v) {
+        const el = document.getElementById(`view-${v}`);
+        if (el) el.classList.toggle(`hidden`, v !== activeView);
+      });
+
+      if (activeView === `stage-1`) {
+        renderStageTabs(1);
+        renderClockLab();
+        if (appState.stageTabs[1] === `quiz`) renderQuizForStage(1);
+      } else if (activeView === `stage-2`) {
+        renderStageTabs(2);
+        renderTensLab();
+        if (appState.stageTabs[2] === `quiz`) renderQuizForStage(2);
+      } else if (activeView === `stage-3`) {
+        renderStageTabs(3);
+        renderProblemLab();
+        if (appState.stageTabs[3] === `quiz`) renderQuizForStage(3);
+      } else if (activeView === `stage-4`) {
+        renderReportCard();
+      }
+    }
+
+    function refreshIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function renderAll() {
+      renderTopBar();
+      renderStageNav();
+      renderViews();
+      refreshIcons();
+    }
+
+    // Boot application
+    if (document.readyState === `loading`) {
+      document.addEventListener(`DOMContentLoaded`, initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>
